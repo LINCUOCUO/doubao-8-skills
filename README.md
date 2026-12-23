@@ -24,10 +24,11 @@
 ```bash
 git clone https://github.com/LINCUOCUO/doubao-8-skills.git
 cd doubao-8-skills
-./install.sh --list                                                # 看可装项
-./install.sh find-skills skill-creator humanizer-zh doc-skills     # 按 id 装
-./install.sh --dest /你的/Agent/技能目录 skill-creator              # 指定目录
-BAOYU_PICK=baoyu-cover-image,baoyu-infographic ./install.sh baoyu-skills   # baoyu 只装指定的
+bash install.sh --list                                                # 看可装项
+bash install.sh find-skills skill-creator humanizer-zh doc-skills     # 按 id 装
+bash install.sh --dest /你的/Agent/技能目录 skill-creator              # 指定目录
+BAOYU_PICK=baoyu-cover-image,baoyu-infographic bash install.sh baoyu-skills   # baoyu 只装指定的
+# 也可以先 chmod +x install.sh，之后 ./install.sh 一样用
 ```
 
 **Windows PowerShell**
@@ -42,7 +43,8 @@ cd doubao-8-skills
 ```
 
 > 脚本只是从上游 `git clone --depth 1` 后把对应技能目录拷到目标目录（默认 `./skills`），不修改上游文件。
-> Windows 自带 PowerShell 5.1 若中文乱码，用 PowerShell 7（`pwsh`）或 Git Bash 跑 `install.sh`。
+> 各技能目录 README 里的 `./install.sh` 用法相同，没执行权限时写成 `bash install.sh` 即可。
+> Windows 若提示「禁止运行脚本」，改用 `powershell -ExecutionPolicy Bypass -File .\install.ps1 -List`；PowerShell 5.1 若中文乱码，用 PowerShell 7（`pwsh`）或 Git Bash 跑 `install.sh`。
 > ④ proactive-agent 需要 conda 环境，脚本不代装，只打印安装步骤。
 
 ### 视频里的两条路（不跑脚本也行）
